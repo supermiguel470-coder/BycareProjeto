@@ -1,24 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600&display=swap');
+
 body {
-    background-color: #8ae69a;
+    background-color: #f3f8f4;
+    color: #2f3a33;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
 }
 
 button {
-    background-color: #8ae69a;
-    color: rgb(28, 93, 21);
-    border: 1px solid #8ae69a;
+    background-color: #8cc99b;
+    color: #1f4a2b;
+    border: 1px solid #8cc99b;
     border-radius: 50px;
-    padding: 10px 20px;
+    padding: 12px 28px;
     text-align: center;
     text-decoration: none;
-    font-size: 16px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+button:hover {
+    background-color: #77b988;
+    transform: translateY(-2px);
 }
 
 /* Navegador */
 .cabecalho {
     display: flex;
-    color: rgb(199, 133, 133);
-    padding: 15px;
+    background-color: #ffffff;
+    color: #5b3f73;
+    padding: 18px 50px;
+    box-shadow: 0 2px 12px rgba(47, 58, 51, 0.08);
+    position: relative;
+    z-index: 10;
 }
 
 nav {
@@ -29,25 +48,33 @@ nav {
 }
 
 .logo {
-    width: 150px;
+    width: 170px;
     height: auto;
 }
 
 .botoes {
     display: flex;
-    gap: 5px;
+    gap: 12px;
 }
 
 .button {
-    background-color: #66ce77;
-    color: rgb(90, 23, 139);
-    border: 1px solid #66ce77;
+    background-color: #e4f3e7;
+    color: #5b3f73;
+    border: 1px solid #c9e5cf;
     border-radius: 50px;
-    padding: 10px 20px;
+    padding: 12px 28px;
     text-align: center;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 18px;
+    font-weight: 500;
     cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.button:hover {
+    background-color: #8cc99b;
+    border-color: #8cc99b;
+    color: #1f4a2b;
 }
 
 /* container (ANUNCIO JADE PICON) */
@@ -55,108 +82,182 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: #66ce77;
-    color: rgb(28, 15, 6);
-    height: 375px;
-    padding-left: 50px;
-    padding-right: 0px;
+    position: relative;
+    background: linear-gradient(135deg, #cfe8d5 0%, #9cc7a8 100%);
+    color: #2f3a33;
+    height: 460px;
+    padding-left: 90px;
+    padding-right: 0;
     overflow: hidden;
 }
 
+/* Círculo de luz atrás da imagem para dar profundidade */
+.container::before {
+    content: "";
+    position: absolute;
+    right: 10px;
+    bottom: -150px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 70%, rgba(255, 255, 255, 0) 100%);
+}
+
 .imagemJade {
-    width: 400px;
+    position: relative;
+    z-index: 1;
+    width: 460px;
     height: 100%;
     object-fit: contain;
     object-position: bottom;
+    filter: drop-shadow(-14px 18px 22px rgba(45, 35, 60, 0.35));
 }
 
 .anuncio {
-    color:  rgb(90, 23, 139);
+    color: #5b3f73;
+    font-family: 'Playfair Display', Georgia, serif;
     font-weight: 900;
-    font-size: 30px;
+    font-size: 56px;
+    line-height: 1.1;
     margin: 0;
 }
 
+.textAnuncio {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+}
+
 .anuncioProduto {
-    color:  rgb(60, 108, 63);
+    color: #3f6a47;
+    font-size: 24px;
+    margin: 12px 0 28px;
+}
+
+.textAnuncio h3:not(.anuncioProduto) {
+    color: #4a5a4e;
     font-size: 20px;
-    margin: 5px 0 20px;
+    font-weight: 400;
+    margin: 0 0 28px;
+}
+
+.buttonAnuncio {
+    background-color: #5b3f73;
+    border-color: #5b3f73;
+    color: #ffffff;
+    padding: 14px 40px;
+    box-shadow: 0 8px 18px rgba(91, 63, 115, 0.3);
+}
+
+.buttonAnuncio:hover {
+    background-color: #4a3260;
 }
 
 /* Organização da sessão de produtos mais comprados*/
 main {
-    padding: 20px 30px;
-    background-color: #8ae69a;
+    padding: 60px 60px 70px;
+    background-color: #e4f3e7;
 }
 
 main h2 {
-    color: rgb(28, 15, 6);
-    font-size: 30px;
+    color: #3d2c4d;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 40px;
     font-weight: 900;
+    margin: 0 0 40px;
+}
+
+main h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 2px;
+    background-color: #8cc99b;
 }
 
 /* Organização dos produtos */
 .lista-produtos {
     display: flex;
     justify-content: space-between;
-    gap: 20px;
+    gap: 30px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .produto {
-    background-color: #5c3967;
-    color: rgb(28, 15, 6);
-    border-radius: 30px;
-    padding: 20px;
+    background-color: #ffffff;
+    color: #2f3a33;
+    border-radius: 20px;
+    padding: 30px 22px;
     text-align: center;
     flex: 1;
-    min-width:0px;
+    min-width: 0px;
+    box-shadow: 0 8px 24px rgba(60, 80, 65, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.produto > div {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.produto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 32px rgba(60, 80, 65, 0.18);
 }
 
 .produto img {
     width: 100%;
-    height: 180px;
-    max-width: 180px;
+    height: 200px;
+    max-width: 200px;
     display: block;
     object-fit: contain;
     margin: 0 auto;
+    filter: drop-shadow(0 8px 10px rgba(45, 35, 60, 0.2));
 }
 
 .produto h3 {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 15px 0 10px;
+    color: #3d2c4d;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 22px 0 10px;
 }
 
 .produto p {
-    font-size: 18px;
-    font-weight: bold;
-    color: rgb(180, 207, 182);
-    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #7a5a99;
+    margin: 0 0 16px;
 }
 
 /* Rodapé */
 footer {
-    background-color: #66ce77;
-    color: rgb(28, 15, 6);
-    padding: 20px;
+    background-color: #cfe7d4;
+    color: #2f3a33;
+    padding: 40px 20px;
     text-align: center;
+    border-top: 4px solid #8cc99b;
 }
 
 footer p {
     font-size: 20px;
-    font-weight: bold;
+    font-weight: 500;
     margin: 10px 0;
 }
 
 footer h3 {
-    color: rgb(129, 30, 199);
+    color: #5b3f73;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
 }
 
 footer a {
-    color: rgb(129, 30, 199);
+    color: #5b3f73;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -166,4 +267,67 @@ footer a:hover {
 
 #miniTexto p {
     font-size: 16px;
+}
+
+/* Celulares e tablets */
+@media (max-width: 900px) {
+    .cabecalho {
+        padding: 14px 20px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .botoes {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .button {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+
+    .container {
+        flex-direction: column;
+        justify-content: flex-end;
+        height: auto;
+        padding: 40px 24px 0;
+        text-align: center;
+    }
+
+    .anuncio {
+        font-size: 40px;
+    }
+
+    .imagemJade {
+        width: 300px;
+        height: 280px;
+    }
+
+    .container::before {
+        right: 50%;
+        transform: translateX(50%);
+        width: 360px;
+        height: 360px;
+        bottom: -100px;
+    }
+
+    main {
+        padding: 40px 20px 50px;
+    }
+
+    main h2 {
+        font-size: 32px;
+    }
+
+    .lista-produtos {
+        flex-wrap: wrap;
+    }
+
+    .produto {
+        flex: 1 1 calc(50% - 15px);
+    }
 }
